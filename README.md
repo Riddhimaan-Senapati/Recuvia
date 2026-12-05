@@ -33,31 +33,31 @@ Recuvia is a lost-and-found platform. Search for lost items by text or by image,
 
 ### Prerequisites
 
-- Node.js 22+ and npm.
+- Bun 1.4+.
 - Docker, for the local Supabase stack.
 - A Supabase account, for the remote project.
 
 ### Setup
 
 1. Clone the repository.
-2. Install dependencies: `npm install`.
+2. Install dependencies: `bun install`.
 3. Copy `frontend/.env.example` to `frontend/.env` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-4. From `frontend`, start the local Supabase stack: `npx supabase start`.
+4. From `frontend`, start the local Supabase stack: `bunx supabase start`.
 5. Run `supabase_script.sql` against the local database. It creates the `items` table, the `match_items` function, the `items_with_email` view, and the row-level-security policies.
 6. Create the public `item-images` storage bucket. The schema script does not create it.
-7. Run `npm run dev`.
+7. Run `bun run dev`.
 
 ### Scripts
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | Start the development server. |
-| `npm run build` | Build for production. It downloads the CLIP model first. |
-| `npm run start` | Start the production server. |
-| `npm run typecheck` | Run TypeScript type checking. |
-| `npm run lint` | Run oxlint. |
-| `npm run format` | Format the tree with oxfmt. |
-| `npm run format:check` | Check formatting with oxfmt. |
+| `bun run dev` | Start the development server. |
+| `bun run build` | Build for production. It downloads the CLIP model first. |
+| `bun run start` | Start the production server. |
+| `bun run typecheck` | Run TypeScript type checking. |
+| `bun run lint` | Run oxlint. |
+| `bun run format` | Format the tree with oxfmt. |
+| `bun run format:check` | Check formatting with oxfmt. |
 
 ## Project structure
 

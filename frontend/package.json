@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "download-models": "node scripts/download-models.js",
-    "dev": "next dev",
-    "build": "npm run download-models && next build",
+    "download-models": "bun scripts/download-models.js",
+    "dev": "bun run --bun next dev",
+    "build": "bun run download-models && bun run --bun next build",
     "start": "next start",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "vercel-build": "npm run download-models && next build",
+    "vercel-build": "bun run download-models && bun run --bun next build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
