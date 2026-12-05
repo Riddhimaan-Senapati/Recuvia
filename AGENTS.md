@@ -24,17 +24,17 @@ Run from `frontend/`.
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the development server. |
-| `npm run build` | Build for production. It downloads the CLIP model first. |
-| `npm run start` | Start the production server. |
-| `npm run typecheck` | Run TypeScript type checking. |
-| `npm run lint` | Run oxlint. |
-| `npm run format` | Format the tree with oxfmt. |
-| `npm run format:check` | Check formatting with oxfmt. |
-| `npx tsc --noEmit` | Same as `npm run typecheck`. |
-| `npx knip` | Find unused files, dependencies, and exports. |
+| `bun run dev` | Start the development server. |
+| `bun run build` | Build for production. It downloads the CLIP model first. |
+| `bun run start` | Start the production server. |
+| `bun run typecheck` | Run TypeScript type checking. |
+| `bun run lint` | Run oxlint. |
+| `bun run format` | Format the tree with oxfmt. |
+| `bun run format:check` | Check formatting with oxfmt. |
+| `bunx tsc --noEmit` | Same as `bun run typecheck`. |
+| `bunx knip` | Find unused files, dependencies, and exports. |
 
-The gate before shipping is `npm run build`, `npx tsc --noEmit`, `npx oxlint`, and `npx oxfmt --check`. All four must pass.
+The gate before shipping is `bun run build`, `bunx tsc --noEmit`, `bunx oxlint`, and `bunx oxfmt --check`. All four must pass.
 
 ## Code map
 
@@ -153,16 +153,16 @@ The same path, but `/api/search/image` calls `getImageEmbedding(buffer, mimeType
 ## Remove a feature
 
 1. Delete the file or the handler.
-2. Run `npx knip` to find any unused dependencies, exports, or files left behind.
-3. Remove the now-unused dependencies with `npm uninstall`.
-4. Run the gate. `npx tsc --noEmit` will catch an import that points at a deleted file.
+2. Run `bunx knip` to find any unused dependencies, exports, or files left behind.
+3. Remove the now-unused dependencies with `bun remove`.
+4. Run the gate. `bunx tsc --noEmit` will catch an import that points at a deleted file.
 
 ## Optimize
 
 - **Dedupe before you add.** If two routes or components repeat logic, extract it into `app/utils/` or a shared component.
 - **Keep the embedding code in one place.** `embeddings.ts` is the single source for model loading and embedding. Do not duplicate it in a route.
 - **Reuse the search helpers.** `searchByVector`, `insertItemWithEmbedding`, and `deleteItemById` in `app/utils/supabase.ts` take a client. Pass the request-scoped client from the route.
-- **Find dead code with knip.** Run `npx knip` after a refactor and remove what it flags. It flags dev tools that it cannot see used, so verify before deleting those.
+- **Find dead code with knip.** Run `bunx knip` after a refactor and remove what it flags. It flags dev tools that it cannot see used, so verify before deleting those.
 - **Keep the dependency tree small.** Prefer a library over hand-rolled code. If the app does what a maintained library already does, use the library.
 - **Do not touch the `@xenova/transformers` version.** It is pinned on purpose.
 

@@ -1,6 +1,5 @@
 // frontend/app/api/upload/route.ts
 import { NextRequest } from "next/server";
-import { v4 as uuidv4 } from "uuid";
 // **** IMPORT THE ROUTE HANDLER HELPER ****
 import { createServerSupabaseClient } from "@/app/utils/supabase-server";
 // **** IMPORT NEEDED UTILS DIRECTLY ****
@@ -82,7 +81,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    itemId = uuidv4();
+    itemId = crypto.randomUUID();
 
     // **** STORAGE UPLOAD (using the request-scoped client) ****
     const imageBuffer = await image.arrayBuffer();
